@@ -22,7 +22,7 @@ jobs:
   check-version:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Tag, GUI and viewer versions agree
         run: |
@@ -39,9 +39,9 @@ jobs:
     needs: check-version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: view1024-xex
           path: |
@@ -49,7 +49,7 @@ jobs:
 
       - name: Publish Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             Viewer/out/view1024.xex
@@ -58,9 +58,9 @@ jobs:
     needs: check-version
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -76,14 +76,14 @@ jobs:
           if (-not $z) { throw 'no zip produced' }
           "path=$($z.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: VBXE-PAL-Studio-windows
           path: ${{ steps.zip.outputs.path }}
 
       - name: Publish Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ steps.zip.outputs.path }}
           generate_release_notes: true
@@ -92,9 +92,9 @@ jobs:
     needs: check-version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -136,13 +136,13 @@ jobs:
         id: tar
         run: echo "path=$(ls 'VBXE PAL Studio v'*'-linux.tar.gz' | head -n1)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: VBXE-PAL-Studio-linux
           path: ${{ steps.tar.outputs.path }}
 
       - name: Publish Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ steps.tar.outputs.path }}
