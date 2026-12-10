@@ -6,6 +6,13 @@ so up to 1024 distinct colours can appear on screen at once. It emits raw
 pixel data, four palette files, and the attribute map in the byte layouts this
 project expects.
 
+
+## AI disclosure
+
+- **Convertor:** `palettize4.py`, the VBXE PAL Studio GUI (`Convertor/palgui`), the packaging and the build scripts were written by Claude, Anthropic's AI assistant.
+- **Viewer (`Viewer/`):** Stephen Anderson (MoparStephen) wrote the viewer, up to v0.10a (September 2026). From then on, Claude wrote many of its changes, such as the disk scan, the SDX console handling and the attribute-map and palette views. Stephen wrote others himself, such as the help screens. Commits that Claude worked on carry a `Co-Authored-By: Claude` line.
+- **Stephen's role:** he directs the project and tests it on real hardware.
+
 ---
 
 ## The hardware model
